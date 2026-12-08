@@ -11,6 +11,7 @@ Painel interativo, auditoria técnica de 10 anos, infográfico multiagêntico, r
 - **Relatório Executivo (PDF):** Documento técnico completo com formatação dedicada para impressão/salvamento em PDF diretamente pelo navegador.
 - **Guia Visual Interativo:** Roteiro em 8 capítulos para navegação cidadã pelo painel.
 - **Dados Abertos (`data/`):** Datasets auditados em CSV e JSON com links diretos para os portais oficiais (SIOP, ANA, Portal da Transparência, Tesouro Transparente, SIGA Brasil e Planalto).
+- **Atualização Diária Automática (`.github/workflows/atualizar-dados.yml`):** Rotina agendada no GitHub Actions (todos os dias às 06h00 BRT / 09h00 UTC, além de disparo manual via `workflow_dispatch`) que executa `scripts/atualizar_siop.py` no endpoint oficial do SIOP SPARQL e atualiza automaticamente o JSON/CSVs e o painel publicado no GitHub Pages sempre que houver novos empenhos ou pagamentos.
 
 ## Conformidade LGPD e Transparência Pública
 
