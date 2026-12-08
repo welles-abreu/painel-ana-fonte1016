@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Observatório da Fonte 1016 — Cobrança &amp; ANA (2017–2026) | Transparência Hídrica</title>
+  <meta name="description" content="Painel interativo, auditoria de 10 anos, infográfico multiagêntico, relatório executivo em PDF e dados abertos sobre a Fonte 1016 e a Cobrança pelo Uso de Recursos Hídricos gerida pela ANA." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=2" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container">
+      <div>
+        <div class="brand-badge">💧 Dados Públicos • Orçamento Federal • ANA • 2017–2026</div>
+        <h1>Observatório da Fonte 1016 &amp; Cobrança pelo Uso da Água</h1>
+        <p>Análise técnica de 10 anos sobre a Fonte Orçamentária 1016 (antiga Fonte 116 até 2022) e os repasses da cobrança pelo uso de recursos hídricos às Entidades Delegatárias, sob gestão da ANA.</p>
+      </div>
+      <nav class="topbar-nav" aria-label="Navegação principal do painel">
+        <button class="tab-btn active" data-tab="painel" onclick="switchTab('painel')">📊 Painel 10 Anos</button>
+        <button class="tab-btn" data-tab="auditoria" onclick="switchTab('auditoria')">🔍 Auditoria &amp; Análise Técnica</button>
+        <button class="tab-btn" data-tab="infografico" onclick="switchTab('infografico')">🤖 Infográfico Multiagêntico</button>
+        <button class="tab-btn" data-tab="relatorio" onclick="switchTab('relatorio')">📑 Relatório Executivo (PDF)</button>
+        <button class="tab-btn" data-tab="guia" onclick="switchTab('guia')">🎥 Guia Visual Interativo</button>
+        <button class="tab-btn" data-tab="dados" onclick="switchTab('dados')">📂 Dados Abertos &amp; Fontes</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ==================== ABA 1: PAINEL 10 ANOS ==================== -->
+    <section id="tab-painel" class="tab-panel active">
+      <div class="callout">
+        <h4>💡 O que é a Fonte 1016 e a Cobrança pelo Uso da Água? (Guia Rápido)</h4>
+        <p>Quem capta água ou lança efluentes em rios de domínio da União (que atravessam mais de um estado) paga um preço público chamado <strong>Cobrança pelo Uso de Recursos Hídricos</strong> (Lei nº 9.433/1997). A <strong>ANA</strong> arrecada esses valores e, pela Lei nº 10.881/2004, repassa-os integralmente por meio da <strong>Fonte 1016</strong> (antiga Fonte 116 até 2022) e da <strong>Ação 00LX</strong> às <strong>Entidades Delegatárias</strong> (agências de bacia) para investimentos na própria bacia arrecadadora.</p>
+      </div>
+
+      <div class="kpi-grid">
+        <div class="kpi-card success">
+          <div class="kpi-label"><span class="has-tooltip" tabindex="0">Dotação Atual 2026 (Fonte 1016) <i class="tooltip-icon">i</i><span class="tooltip-box">Total autorizado no Orçamento Federal de 2026 (Ação 00LX) para repasse às Entidades Delegatárias das 8 bacias hidrográficas federais com cobrança ativa.</span></span></div>
+          <div class="kpi-value">R$ 134,14 mi</div>
+          <div class="kpi-desc">Execução empenhada de R$ 129,19 mi (96,31% da dotação atual).</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label"><span class="has-tooltip" tabindex="0">Acumulado 10 Anos (2017–2026) <i class="tooltip-icon">i</i><span class="tooltip-box">Soma das dotações atuais e dos valores empenhados na Ação 00LX (Fontes 116/316 e 1016/3016) ao longo de uma década inteira no SIOP.</span></span></div>
+          <div class="kpi-value">R$ 1,104 bi</div>
+          <div class="kpi-desc">R$ 1,059 bi empenhados (95,86%) e R$ 999,56 mi pagos em 10 anos.</div>
+        </div>
+        <div class="kpi-card danger">
+          <div class="kpi-label"><span class="has-tooltip" tabindex="0">Corte da DRU na LOA 2025 <i class="tooltip-icon">i</i><span class="tooltip-box">Diferença exata entre o PLOA 2025 (R$ 156,56 mi) e a LOA 2025 aprovada após a EC nº 135/2024 (R$ 109,59 mi): retenção linear de 30,00% em todas as 7 bacias.</span></span></div>
+          <div class="kpi-value">-30,00%</div>
+          <div class="kpi-desc">-R$ 46,97 mi retidos entre PLOA e LOA 2025 (-41,68% na dotação atual).</div>
+        </div>
+        <div class="kpi-card warning">
+          <div class="kpi-label"><span class="has-tooltip" tabindex="0">Expansão de Bacias Federais <i class="tooltip-icon">i</i><span class="tooltip-box">Quantidade de bacias hidrográficas de domínio da União com dotações ativas na Ação 00LX (subtítulos 6024 a 6047).</span></span></div>
+          <div class="kpi-value">4 → 8 bacias</div>
+          <div class="kpi-desc">De 4 bacias em 2017 para 8 em 2026 (entrada de Rio Grande e Piancó-Piranhas-Açu).</div>
+        </div>
+      </div>
+
+      <div class="callout danger">
+        <h4>⚠️ Principal Achado da Análise e Auditoria Cruzada (Dados Públicos SIOP • ANA • MPO)</h4>
+        <p>Ao contrário da Fonte 1066 (onde 99,18% ficam retidos na Reserva 0Z00), a <strong>Fonte 1016</strong> na ANA <strong>não possui retenção em Reserva 0Z00</strong> e apresenta alta capacidade de execução (<strong>96,31% empenhados em 2026</strong>). O choque fiscal crítico veio da <strong>EC nº 135/2024 (DRU de 30%)</strong>: entre o PLOA 2025 e a LOA 2025, a União aplicou um corte exato de <strong>30,00% (-R$ 46,97 milhões)</strong> em todas as bacias, seguido de contingenciamento que reduziu a dotação atual de 2025 para R$ 91,31 milhões (queda total de <strong>41,68%</strong> frente ao PLOA).</p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title"><span class="has-tooltip" tabindex="0">1. Evolução 10 Anos: Fonte 116/1016 + Superávit (2017–2026) <i class="tooltip-icon">i</i><span class="tooltip-box">Compara a Dotação Atual Total (azul claro), o Empenhado (azul escuro) e o Pago (linha verde) na Ação 00LX ao longo de 10 anos.</span></span></div>
+              <div class="card-subtitle">Em milhões de reais (R$ mi) — SIOP SPARQL Oficial (Fontes 116/316 até 2022; 1016/3016 em 2023–2026)</div>
+            </div>
+          </div>
+          <div class="chart-box"><canvas id="chart1016_10y"></canvas></div>
+          <p class="card-subtitle" style="margin-top:10px;">*Acumulado 2017–2026: R$ 1,104 bilhão em dotação atual, R$ 1,059 bilhão empenhados (95,86%) e R$ 999,56 milhões pagos.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title"><span class="has-tooltip" tabindex="0">2. Impacto da DRU (EC nº 135/2024) na Fonte 1016 (2023–2026) <i class="tooltip-icon">i</i><span class="tooltip-box">Mostra o degrau de -30,00% entre o PLOA 2025 (cinza) e a LOA 2025 (vermelho), além do contingenciamento adicional na Dotação Atual (azul).</span></span></div>
+              <div class="card-subtitle">PLOA vs. LOA Aprovada vs. Dotação Atual vs. Empenhado (R$ milhões) — SIOP SPARQL</div>
+            </div>
+          </div>
+          <div class="chart-box"><canvas id="chartDruImpacto"></canvas></div>
+          <p class="card-subtitle" style="margin-top:10px;">*Em 2025, a LOA caiu de R$ 156,56 mi para R$ 109,59 mi (-30,00% exatos). Em 2026, a LOA já incorporou a DRU (R$ 135,38 mi líquidos).</p>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title"><span class="has-tooltip" tabindex="0">3. Execução por Bacia Hidrográfica Federal (LOA 2026) <i class="tooltip-icon">i</i><span class="tooltip-box">Distribuição da Ação 00LX por subtítulo regional (bacia). Os recursos são vinculados à bacia onde foram arrecadados.</span></span></div>
+              <div class="card-subtitle">Dotação Atual vs. Empenhado em 2026 nas 8 bacias federais (R$ milhões)</div>
+            </div>
+          </div>
+          <div class="chart-box"><canvas id="chartBacias2026"></canvas></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <div class="card-title"><span class="has-tooltip" tabindex="0">4. Fonte Principal (116/1016) vs. Superávit Financeiro (316/3016) <i class="tooltip-icon">i</i><span class="tooltip-box">Saldos da cobrança não empenhados no exercício retornam em anos seguintes como superávit financeiro (Fonte 316 até 2022; Fonte 3016 a partir de 2023).</span></span></div>
+              <div class="card-subtitle">Composição da Dotação Atual (2021–2026) em R$ milhões</div>
+            </div>
+          </div>
+          <div class="chart-box"><canvas id="chartSuperavit"></canvas></div>
+        </div>
+      </div>
+
+      <!-- Simulador Didático -->
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title"><span class="has-tooltip" tabindex="0">🧮 Simulador Cidadão: Para onde vão cada R$ 100,00 da Cobrança Federal? <i class="tooltip-icon">i</i><span class="tooltip-box">Compara a destinação de cada R$ 100 pagos pelos usuários de água em rios da União antes e depois da incidência da DRU de 30% (EC nº 135/2024), usando os pesos das 8 bacias na LOA 2026.</span></span></div>
+            <div class="card-subtitle">Alterne o período para visualizar o impacto da DRU (EC nº 135/2024) sobre os recursos vinculados às bacias.</div>
+          </div>
+          <div class="sim-controls">
+            <button class="btn btn-primary" id="btnSimPre" onclick="setSimMode('pre')">Até 2024 (100% na Bacia)</button>
+            <button class="btn btn-secondary" id="btnSimPos" onclick="setSimMode('pos')">2025–2026 (Com DRU 30%)</button>
+          </div>
+        </div>
+        <div class="sim-bar" id="simBar"></div>
+        <div class="sim-legend" id="simLegend"></div>
+        <div id="simNote" class="callout warning" style="margin-top:16px; margin-bottom:0;"></div>
+      </div>
+    </section>
+
+    <!-- ==================== ABA 2: AUDITORIA & ANÁLISE TÉCNICA ==================== -->
+    <section id="tab-auditoria" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title"><span class="has-tooltip" tabindex="0">Série Histórica Completa de 10 Anos: Ação 00LX — Fontes 116/316 e 1016/3016 (2017–2026) <i class="tooltip-icon">i</i><span class="tooltip-box">Consolidação anual exata extraída do endpoint SIOP SPARQL, somando a fonte do exercício corrente (116/1016) e o superávit financeiro (316/3016).</span></span></div>
+            <div class="card-subtitle">Valores em Reais (R$) extraídos diretamente do <code>SIOP SPARQL</code> (Unidades Orçamentárias 44205 e 53210 — ANA).</div>
+          </div>
+          <span class="badge badge-green">✔ Série 2017–2026 Completa</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Ano</th>
+                <th>Fontes</th>
+                <th class="num">Bacias</th>
+                <th class="num">PLOA Principal (R$)</th>
+                <th class="num">LOA Principal (R$)</th>
+                <th class="num">Dotação Atual Total (R$)</th>
+                <th class="num">Empenhado Total (R$)</th>
+                <th class="num">Pago Total (R$)</th>
+                <th class="num">% Emp./Atual</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>2017</strong></td><td><code>116 / 316</code></td><td class="num">4</td><td class="num">67.800.000,00</td><td class="num">67.800.000,00</td><td class="num">67.800.000,00</td><td class="num">67.800.000,00</td><td class="num">62.631.430,00</td><td class="num"><span class="badge badge-green">100,00%</span></td></tr>
+              <tr><td><strong>2018</strong></td><td><code>116 / 316</code></td><td class="num">6</td><td class="num">88.394.647,00</td><td class="num">88.394.647,00</td><td class="num">72.737.201,00</td><td class="num">70.758.283,00</td><td class="num">68.162.243,00</td><td class="num">97,28%</td></tr>
+              <tr><td><strong>2019</strong></td><td><code>116 / 316</code></td><td class="num">6</td><td class="num">81.533.121,00</td><td class="num">81.533.121,00</td><td class="num">81.533.121,00</td><td class="num">80.109.175,00</td><td class="num">62.491.178,00</td><td class="num">98,25%</td></tr>
+              <tr><td><strong>2020</strong></td><td><code>116 / 316</code></td><td class="num">6</td><td class="num">91.617.028,00</td><td class="num">91.617.028,00</td><td class="num">91.617.028,00</td><td class="num">86.959.075,00</td><td class="num">71.600.106,00</td><td class="num">94,92%</td></tr>
+              <tr><td><strong>2021</strong></td><td><code>116 / 316</code></td><td class="num">6</td><td class="num">82.489.311,00</td><td class="num">82.489.311,00</td><td class="num">140.169.868,00</td><td class="num">140.169.867,00</td><td class="num">139.757.423,00</td><td class="num"><span class="badge badge-green">100,00%</span></td></tr>
+              <tr><td><strong>2022</strong></td><td><code>116 / 316</code></td><td class="num">6</td><td class="num">169.895.362,00</td><td class="num">169.895.362,00</td><td class="num">134.658.274,00</td><td class="num">134.650.913,00</td><td class="num">134.468.559,00</td><td class="num"><span class="badge badge-green">99,99%</span></td></tr>
+              <tr><td><strong>2023</strong></td><td><code>1016 / 3016</code></td><td class="num">6</td><td class="num">142.560.000,00</td><td class="num">142.560.000,00</td><td class="num">156.774.490,00</td><td class="num">143.735.031,00</td><td class="num">143.735.031,00</td><td class="num">91,68%</td></tr>
+              <tr><td><strong>2024</strong></td><td><code>1016 / 3016</code></td><td class="num">6</td><td class="num">151.360.841,00</td><td class="num">151.360.841,00</td><td class="num">129.523.322,00</td><td class="num">115.517.255,00</td><td class="num">115.108.874,00</td><td class="num">89,19%</td></tr>
+              <tr><td><strong>2025</strong></td><td><code>1016 / 3016</code></td><td class="num">7</td><td class="num">156.561.231,00</td><td class="num"><strong>109.592.862,00</strong></td><td class="num">95.317.219,00</td><td class="num">89.715.195,00</td><td class="num">88.892.877,00</td><td class="num"><span class="badge badge-red">DRU -30%</span></td></tr>
+              <tr><td><strong>2026</strong></td><td><code>1016 / 3016</code></td><td class="num">8</td><td class="num">135.380.290,00</td><td class="num">135.380.290,00</td><td class="num">134.144.243,00</td><td class="num">129.192.925,00</td><td class="num">112.714.419,00</td><td class="num"><span class="badge badge-green">96,31%</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title"><span class="has-tooltip" tabindex="0">Auditoria Matemática do Corte da DRU na LOA 2025 por Bacia (Fonte 1016) <i class="tooltip-icon">i</i><span class="tooltip-box">Comprova que a redução entre o PLOA 2025 e a LOA 2025 foi de exatamente 30,00% em cada uma das 7 bacias federais (divergência de soma: R$ 0,00).</span></span></div>
+            <div class="card-subtitle">Verificação cruzada entre PLOA 2025 (pré-EC nº 135/2024) e LOA 2025 (pós-DRU). Divergência de soma: R$ 0,00.</div>
+          </div>
+          <span class="badge badge-green">✔ 100% Auditado ao Centavo</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Subtítulo</th>
+                <th>Bacia Hidrográfica Federal</th>
+                <th class="num">PLOA 2025 (R$)</th>
+                <th class="num">LOA 2025 (R$)</th>
+                <th class="num">Retenção DRU (R$)</th>
+                <th class="num">% Corte</th>
+                <th class="num">Dotação Atual (R$)</th>
+                <th class="num">Empenhado (R$)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><code>6024</code></td><td>Rio Paraíba do Sul</td><td class="num">3.000.000,00</td><td class="num">2.100.000,00</td><td class="num">900.000,00</td><td class="num"><span class="badge badge-red">30,00%</span></td><td class="num">1.000.000,00</td><td class="num">794.617,00</td></tr>
+              <tr><td><code>6025</code></td><td>Rio Doce</td><td class="num">24.669.045,00</td><td class="num">17.268.332,00</td><td class="num">7.400.713,00</td><td class="num"><span class="badge badge-red">30,00%</span></td><td class="num">2.900.000,00</td><td class="num">2.900.000,00</td></tr>
+              <tr><td><code>6027</code></td><td>Rio São Francisco</td><td class="num">51.667.567,00</td><td class="num">36.167.297,00</td><td class="num">15.500.270,00</td><td class="num"><span class="badge badge-red">30,00%</span></td><td class="num">36.205.236,00</td><td class="num">35.279.969,00</td></tr>
+              <tr><td><code>6028</code></td><td>Rio Verde Grande</td><td class="num">643.453,00</td><td class="num">450.417,00</td><td class="num">193.036,00</td><td class="num"><span class="badge badge-red">30,00%</span></td><td class="num">143.048,00</td><td class="num">13.280,00</td></tr>
+              <tr><td><code>6029</code></td><td>Rio Paranaíba</td><td class="num">20.061.676,00</td><td class="num">14.043.173,00</td><td class="num">6.018.503,00</td><td class="num"><span class="badge badge-red">30,00%</span></td><td class="num">13.803.671,00</td><td class="num">13.525.363,00</td></tr>
+              <tr><td><code>6030</code></td><td>Rios PCJ (Piracicaba, Capivari e Jundiaí)</td><td class="num">29.270.878,00</td><td class="num">20.489.615,00</td><td class="num">8.781.263,00</td><td class="num"><span class="badge badge-red">30,00%</span></td><td class="num">19.809.613,00</td><td class="num">19.775.067,00</td></tr>
+              <tr><td><code>6046</code></td><td>Rio Grande</td><td class="num">27.248.612,00</td><td class="num">19.074.028,00</td><td class="num">8.174.584,00</td><td class="num"><span class="badge badge-red">30,00%</span></td><td class="num">17.445.772,00</td><td class="num">14.440.201,00</td></tr>
+              <tr style="background:var(--surface-alt); font-weight:700;"><td>—</td><td>TOTAL GERAL (2025)</td><td class="num">156.561.231,00</td><td class="num">109.592.862,00</td><td class="num">46.968.369,00</td><td class="num">30,00%</td><td class="num">91.307.340,00</td><td class="num">86.728.497,00</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title"><span class="has-tooltip" tabindex="0">Execução Orçamentária por Bacia Hidrográfica em 2026 (SIOP — Fonte 1016) <i class="tooltip-icon">i</i><span class="tooltip-box">Detalhamento das 8 bacias federais ativas na Ação 00LX em 2026, incluindo a estreia da Bacia do Rio Piancó-Piranhas-Açu (subtítulo 6047).</span></span></div>
+            <div class="card-subtitle">Ação <code>00LX</code> — Transferência dos Recursos da Cobrança às Agências de Águas (Leis nº 9.433/1997 e nº 10.881/2004).</div>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Subtítulo</th>
+                <th>Bacia Hidrográfica</th>
+                <th class="num">LOA 2026 (R$)</th>
+                <th class="num">Dotação Atual (R$)</th>
+                <th class="num">Empenhado (R$)</th>
+                <th class="num">Pago (R$)</th>
+                <th class="num">% na LOA</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><code>6027</code></td><td>Rio São Francisco</td><td class="num">36.504.001,00</td><td class="num">37.878.786,00</td><td class="num">37.878.786,00</td><td class="num">36.232.260,00</td><td class="num">26,96%</td></tr>
+              <tr><td><code>6024</code></td><td>Rio Paraíba do Sul</td><td class="num">22.552.740,00</td><td class="num">22.229.013,00</td><td class="num">21.979.382,00</td><td class="num">19.072.887,00</td><td class="num">16,66%</td></tr>
+              <tr><td><code>6030</code></td><td>Rios PCJ (Piracicaba, Capivari e Jundiaí)</td><td class="num">20.560.171,00</td><td class="num">20.415.628,00</td><td class="num">18.815.628,00</td><td class="num">17.809.010,00</td><td class="num">15,19%</td></tr>
+              <tr><td><code>6025</code></td><td>Rio Doce</td><td class="num">18.969.129,00</td><td class="num">20.504.734,00</td><td class="num">20.504.734,00</td><td class="num">15.908.407,00</td><td class="num">14,01%</td></tr>
+              <tr><td><code>6046</code></td><td>Rio Grande</td><td class="num">18.592.964,00</td><td class="num">17.780.925,00</td><td class="num">16.280.925,00</td><td class="num">14.503.919,00</td><td class="num">13,73%</td></tr>
+              <tr><td><code>6029</code></td><td>Rio Paranaíba</td><td class="num">15.623.235,00</td><td class="num">13.668.470,00</td><td class="num">13.668.470,00</td><td class="num">9.169.386,00</td><td class="num">11,54%</td></tr>
+              <tr><td><code>6047</code></td><td>Rio Piancó-Piranhas-Açu <em>(nova)</em></td><td class="num">2.112.178,00</td><td class="num">1.200.818,00</td><td class="num">0,00</td><td class="num">0,00</td><td class="num">1,56%</td></tr>
+              <tr><td><code>6028</code></td><td>Rio Verde Grande</td><td class="num">465.872,00</td><td class="num">465.869,00</td><td class="num">65.000,00</td><td class="num">18.550,00</td><td class="num">0,34%</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-title">Padronização das Fontes (Pré-2023 vs. Pós-2023)</div>
+          <p style="margin-top:10px; font-size:0.9rem; color:var(--text-muted);">Até 2022, os recursos da cobrança pelo uso de recursos hídricos tramitavam na <strong>Fonte 116</strong> (<em>Recursos de Outorga de Direitos de Uso de Recursos Hídricos</em>) e <strong>Fonte 316</strong> (superávit). Com a <strong>Portaria Conjunta STN/SOF nº 20/2021</strong> e a <strong>Portaria SOF/ME nº 14.956/2021</strong>, a partir da LOA 2023 adotou-se a especificação <strong>016</strong> (<code>1016</code> para o exercício corrente e <code>3016</code> para superávit financeiro de exercícios anteriores), sob a descrição <em>Transferências para Entidades Delegatárias de Funções e Competências Relativas a Recursos Hídricos de Domínio da União</em>.</p>
+        </div>
+        <div class="card">
+          <div class="card-title">Natureza Jurídica e Pressão Fiscal (EC nº 135/2024 + LC nº 200/2023)</div>
+          <p style="margin-top:10px; font-size:0.9rem; color:var(--text-muted);">1) <strong>Preço Público Vinculado:</strong> Pela Lei nº 9.433/1997 e Lei nº 10.881/2004, a cobrança não é tributo, mas remuneração pelo uso de bem público, devendo retornar integralmente à bacia arrecadadora.<br/>2) <strong>Impacto da DRU e do Teto Primário:</strong> A EC nº 135/2024 aplicou a DRU de 30% sobre a Fonte 1016 a partir de 2025 (-R$ 46,97 mi na LOA 2025), e a LC nº 200/2023 submete os repasses da Ação <code>00LX</code> ao limite global de despesa primária.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ABA 3: INFOGRÁFICO MULTIAGÊNTICO ==================== -->
+    <section id="tab-infografico" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title"><span class="has-tooltip" tabindex="0">🤖 Como este Painel foi Construído: Arquitetura Multiagêntica <i class="tooltip-icon">i</i><span class="tooltip-box">Ilustra a divisão de tarefas entre 5 agentes especializados: busca de dados no SIOP SPARQL, análise jurídica, auditoria matemática/LGPD, design do painel e guia cidadão.</span></span></div>
+            <div class="card-subtitle">Fluxo colaborativo com verificação cruzada no SIOP SPARQL, auditoria matemática ao centavo e blindagem rigorosa de LGPD e sigilo administrativo.</div>
+          </div>
+        </div>
+
+        <div class="agent-flow">
+          <div class="agent-node">
+            <div class="agent-step">1</div>
+            <h4>Agente Pesquisador de Dados Públicos</h4>
+            <p>Extraiu séries históricas de 10 anos (2017–2026) diretamente do endpoint SIOP SPARQL, mapeando a transição Fonte 116/316 → 1016/3016 e os 8 subtítulos regionais da Ação <code>00LX</code>.</p>
+          </div>
+          <div class="agent-node">
+            <div class="agent-step">2</div>
+            <h4>Agente Pesquisador Jurídico-Fiscal</h4>
+            <p>Consolidou o arcabouço legal: Leis nº 9.433/97, 9.984/00 e 10.881/04, Portaria SOF/ME nº 14.956/21, Resolução ANA nº 233/24, LC nº 200/23 e EC nº 135/24 (DRU).</p>
+          </div>
+          <div class="agent-node">
+            <div class="agent-step">3</div>
+            <h4>Agente Auditor Matemático &amp; LGPD</h4>
+            <p>Auditou ao centavo a série de 10 anos (R$ 1,104 bi autorizados), comprovou o corte linear de 30,00% na LOA 2025 em todas as 7 bacias (R$ 0,00 de erro) e garantiu zero dados pessoais.</p>
+          </div>
+          <div class="agent-node">
+            <div class="agent-step">4</div>
+            <h4>Agente Arquiteto de Visualização &amp; Relatório</h4>
+            <p>Desenvolveu o painel interativo, o simulador cidadão por bacia ("Para onde vão cada R$ 100"), o relatório executivo em PDF A4 e os datasets abertos em CSV e JSON.</p>
+          </div>
+          <div class="agent-node">
+            <div class="agent-step">5</div>
+            <h4>Agente Guia Cidadão &amp; Publicação</h4>
+            <p>Estruturou o guia visual interativo em 8 capítulos e preparou o pacote completo para consulta pública permanente via GitHub Pages (com <code>.nojekyll</code>).</p>
+          </div>
+        </div>
+
+        <div style="margin-top:24px; background:var(--surface-alt); border:1px solid var(--border); border-radius:12px; padding:20px;">
+          <h4 style="color:var(--primary-dark); margin-bottom:12px;">🛡️ Pipeline de Blindagem de Dados (LGPD &amp; LAI)</h4>
+          <svg viewBox="0 0 920 150" width="100%" style="max-width:920px; display:block; margin:0 auto;" role="img" aria-label="Diagrama de fluxo de dados públicos e blindagem LGPD">
+            <rect x="10" y="30" width="190" height="90" rx="12" fill="#e0f2fe" stroke="#0369a1" stroke-width="2"/>
+            <text x="105" y="65" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#0c4a6e">Bases Públicas</text>
+            <text x="105" y="85" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#334155">SIOP SPARQL • ANA</text>
+            <text x="105" y="101" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#334155">Planalto • Tesouro</text>
+
+            <line x1="205" y1="75" x2="245" y2="75" stroke="#0369a1" stroke-width="3"/>
+
+            <rect x="250" y="30" width="190" height="90" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+            <text x="345" y="65" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#78350f">Filtro LGPD &amp; Sigilo</text>
+            <text x="345" y="85" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#78350f">Zero nomes/CPFs</text>
+            <text x="345" y="101" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#78350f">Zero trâmites internos</text>
+
+            <line x1="445" y1="75" x2="485" y2="75" stroke="#0369a1" stroke-width="3"/>
+
+            <rect x="490" y="30" width="190" height="90" rx="12" fill="#d1fae5" stroke="#059669" stroke-width="2"/>
+            <text x="585" y="65" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#064e3b">Auditoria Matemática</text>
+            <text x="585" y="85" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#064e3b">Soma R$ 0,00 de erro</text>
+            <text x="585" y="101" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#064e3b">DRU 30,00% verificada</text>
+
+            <line x1="685" y1="75" x2="725" y2="75" stroke="#0369a1" stroke-width="3"/>
+
+            <rect x="730" y="30" width="180" height="90" rx="12" fill="#0369a1" stroke="#0c4a6e" stroke-width="2"/>
+            <text x="820" y="65" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="700" fill="#ffffff">Produtos Públicos</text>
+            <text x="820" y="85" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#e0f2fe">Painel • PDF • CSV</text>
+            <text x="820" y="101" text-anchor="middle" font-family="Inter, sans-serif" font-size="11" fill="#e0f2fe">Guia • GitHub Pages</text>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ABA 4: RELATÓRIO EXECUTIVO (PDF) ==================== -->
+    <section id="tab-relatorio" class="tab-panel">
+      <div class="card no-print" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+        <div>
+          <div class="card-title">Relatório Executivo Técnico — Pronto para Impressão / PDF</div>
+          <div class="card-subtitle">Clique no botão ao lado e selecione "Salvar como PDF" na janela de impressão do seu navegador.</div>
+        </div>
+        <button class="btn btn-primary" onclick="window.print()">🖨️ Imprimir / Salvar em PDF</button>
+      </div>
+
+      <article class="report-doc">
+        <div class="print-only-header">
+          <h1>Relatório Executivo: Análise de 10 Anos da Fonte 1016 (Cobrança pelo Uso de Recursos Hídricos / ANA, 2017–2026)</h1>
+          <p>Observatório de Transparência Hídrica • Fonte: Dados Públicos (SIOP SPARQL, ANA, MPO, Planalto, Tesouro Nacional)</p>
+        </div>
+
+        <h2>1. Sumário Executivo</h2>
+        <p>Este relatório apresenta uma análise técnica e histórica de 10 anos (2017–2026) sobre a execução orçamentária da <strong>Fonte 1016</strong> (antiga <strong>Fonte 116</strong> até 2022) e suas respectivas fontes de superávit financeiro (<code>316</code> e <code>3016</code>) no Orçamento Geral da União, geridas pela <strong>Agência Nacional de Águas e Saneamento Básico (ANA)</strong> por meio da <strong>Ação 00LX</strong> (<em>Transferência dos Recursos da Cobrança às Agências de Águas</em>).</p>
+        <p>Os dados públicos extraídos do endpoint <strong>SIOP SPARQL</strong> demonstram que, no acumulado da década (2017–2026), foram autorizados <strong>R$ 1.104.274.766,00</strong> (R$ 1,104 bilhão) em dotação atual, com <strong>R$ 1.058.607.719,00</strong> empenhados (<strong>95,86%</strong> de execução) e <strong>R$ 999.562.140,00</strong> pagos, acompanhando a expansão da cobrança de <strong>4 bacias federais</strong> em 2017 para <strong>8 bacias</strong> em 2026.</p>
+        <p>Contudo, a auditoria orçamentária identifica uma ruptura fiscal severa a partir de 2025: com a entrada em vigor da <strong>EC nº 135/2024 (DRU de 30%)</strong>, a LOA 2025 sofreu corte linear exato de <strong>30,00% (-R$ 46.968.369,00)</strong> em relação ao PLOA 2025 em todas as 7 bacias então ativas, agravado por contingenciamento adicional que reduziu a dotação atual da Fonte 1016 para R$ 91,31 milhões (-41,68% frente ao PLOA).</p>
+
+        <h2>2. Base Legal e Desenho Institucional</h2>
+        <ul>
+          <li><strong>Lei nº 9.433/1997 (Lei das Águas):</strong> Institui a cobrança pelo uso de recursos hídricos como instrumento econômico da PNRH (não tributário) e determina a aplicação prioritária dos valores na bacia hidrográfica em que foram gerados.</li>
+          <li><strong>Lei nº 9.984/2000 e Lei nº 10.881/2004:</strong> Atribuem à ANA a arrecadação em rios de domínio da União e asseguram o repasse integral às Entidades Delegatárias de funções de Agências de Água mediante contratos de gestão e Planos de Aplicação (PAPs).</li>
+          <li><strong>Portaria SOF/ME nº 14.956/2021:</strong> Padronizou as fontes de recursos da União a partir da LOA 2023, substituindo a antiga Fonte 116 (e superávit 316) pela especificação <strong>016</strong> (<code>1016</code> no exercício corrente e <code>3016</code> para superávit financeiro).</li>
+          <li><strong>Lei Complementar nº 200/2023 (Regime Fiscal Sustentável):</strong> Submete as dotações da Ação <code>00LX</code> ao limite global de despesa primária do Poder Executivo.</li>
+          <li><strong>Emenda Constitucional nº 135/2024:</strong> Prorrogou a DRU até 2032 com alíquota de 30%, passando a incidir sobre receitas vinculadas da União a partir de 2025.</li>
+        </ul>
+
+        <h2>3. Análise Histórica de 10 Anos (2017–2026) e Expansão das Bacias</h2>
+        <p>Entre 2017 e 2026, a dotação atual da Ação <code>00LX</code> cresceu <strong>+97,85%</strong> em termos nominais, saltando de <strong>R$ 67,80 milhões</strong> (2017) para <strong>R$ 134,14 milhões</strong> (2026), com pico de <strong>R$ 156,77 milhões</strong> em 2023 (somados R$ 145,09 mi da Fonte 1016 e R$ 11,68 mi de superávit na Fonte 3016).</p>
+        <p>No mesmo período, o alcance territorial dobrou: de <strong>4 bacias</strong> em 2017 (Paraíba do Sul, Doce, São Francisco e PCJ), incorporou <strong>Paranaíba</strong> e <strong>Verde Grande</strong> em 2018 (6 bacias), o <strong>Rio Grande</strong> em 2025 (7 bacias) e o <strong>Rio Piancó-Piranhas-Açu</strong> na LOA 2026 (8 bacias).</p>
+
+        <h2>4. Diagnóstico Fiscal: Contraste com a Fonte 1066 e Impacto da DRU</h2>
+        <p>A comparação entre as duas principais fontes hídricas federais evidencia gargalos distintos:</p>
+        <ul>
+          <li><strong>Ausência de Reserva 0Z00 na Fonte 1016:</strong> Diferentemente da Fonte 1066 na UO 53101 (onde 99,18% ficam retidos na Reserva <code>0Z00</code>), a Fonte 1016 na ANA destina 100% da dotação diretamente à Ação <code>00LX</code>, alcançando <strong>96,31% de empenho</strong> em 2026.</li>
+          <li><strong>Erosão direta pela DRU (30%):</strong> A auditoria comprova que a LOA 2025 aplicou corte exato de 30,00% sobre o PLOA em cada bacia (ex.: São Francisco de R$ 51,67 mi para R$ 36,17 mi; PCJ de R$ 29,27 mi para R$ 20,49 mi; Rio Grande de R$ 27,25 mi para R$ 19,07 mi), desviando R$ 46,97 milhões que deveriam financiar investimentos aprovados pelos Comitês de Bacia.</li>
+        </ul>
+
+        <h2>5. Recomendações de Política Pública</h2>
+        <ul>
+          <li><strong>Preservação da Vinculação Legal:</strong> Avaliar medidas normativas para excluir os recursos da cobrança pelo uso da água (preço público com destinação vinculada às bacias pela Lei nº 9.433/1997) da incidência da DRU, evitando a descapitalização dos contratos de gestão das Entidades Delegatárias.</li>
+          <li><strong>Previsibilidade de Limite Primário:</strong> Assegurar espaço fiscal compatível com a arrecadação efetiva de cada bacia, reduzindo a dependência de créditos adicionais via superávit financeiro (Fonte <code>3016</code>) em exercícios posteriores.</li>
+          <li><strong>Transparência Ativa por Bacia:</strong> Manter o monitoramento público cruzado por subtítulo regional (SIOP) e por Plano de Aplicação (ANA/Comitês), fortalecendo o controle social no SINGREH.</li>
+        </ul>
+      </article>
+    </section>
+
+    <!-- ==================== ABA 5: GUIA VISUAL INTERATIVO ==================== -->
+    <section id="tab-guia" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">🎥 Guia Visual Interativo: Como Usar o Painel (8 Capítulos)</div>
+            <div class="card-subtitle">Selecione qualquer capítulo abaixo para acompanhar a explicação didática de cada gráfico, indicador e tabela do Observatório da Fonte 1016.</div>
+          </div>
+          <span class="badge badge-blue">🧭 Roteiro Cidadão</span>
+        </div>
+
+        <div id="guideActiveBox" class="callout" style="margin-bottom:20px;"></div>
+
+        <div class="chapters-grid">
+          <button class="chapter-btn" onclick="selectGuideChapter(0)">
+            <div class="chapter-time">Cap. 1</div>
+            <div class="chapter-title">1. Boas-vindas e o que é a Fonte 1016</div>
+          </button>
+          <button class="chapter-btn" onclick="selectGuideChapter(1)">
+            <div class="chapter-time">Cap. 2</div>
+            <div class="chapter-title">2. Os 4 Indicadores Principais (KPIs)</div>
+          </button>
+          <button class="chapter-btn" onclick="selectGuideChapter(2)">
+            <div class="chapter-time">Cap. 3</div>
+            <div class="chapter-title">3. Gráfico 1: Série 10 Anos (2017–2026)</div>
+          </button>
+          <button class="chapter-btn" onclick="selectGuideChapter(3)">
+            <div class="chapter-time">Cap. 4</div>
+            <div class="chapter-title">4. Gráfico 2: Efeito da DRU (2025–2026)</div>
+          </button>
+          <button class="chapter-btn" onclick="selectGuideChapter(4)">
+            <div class="chapter-time">Cap. 5</div>
+            <div class="chapter-title">5. Gráfico 3: Execução nas 8 Bacias</div>
+          </button>
+          <button class="chapter-btn" onclick="selectGuideChapter(5)">
+            <div class="chapter-time">Cap. 6</div>
+            <div class="chapter-title">6. Gráfico 4 e Simulador de R$ 100</div>
+          </button>
+          <button class="chapter-btn" onclick="selectGuideChapter(6)">
+            <div class="chapter-time">Cap. 7</div>
+            <div class="chapter-title">7. Auditoria Técnica e Infográfico</div>
+          </button>
+          <button class="chapter-btn" onclick="selectGuideChapter(7)">
+            <div class="chapter-time">Cap. 8</div>
+            <div class="chapter-title">8. Relatório em PDF e Dados Abertos</div>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== ABA 6: DADOS ABERTOS & FONTES ==================== -->
+    <section id="tab-dados" class="tab-panel">
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">📂 Datasets Auditados para Download Direto</div>
+            <div class="card-subtitle">Arquivos abertos, limpos e prontos para análise em Excel, Python, R ou Power BI.</div>
+          </div>
+        </div>
+        <div class="grid-2">
+          <div class="callout success" style="margin-bottom:0;">
+            <h4>📊 Série Histórica 10 Anos (2017–2026)</h4>
+            <p>Fontes 116/316 e 1016/3016 na Ação 00LX (PLOA, LOA, Atual, Empenhado e Pago).</p>
+            <a class="btn btn-primary" style="margin-top:10px;" href="data/serie_10anos_fonte1016_2017_2026.csv" download>⬇️ Baixar CSV (10 Anos)</a>
+          </div>
+          <div class="callout success" style="margin-bottom:0;">
+            <h4>⚖️ Auditoria DRU 2025 por Bacia</h4>
+            <p>Comparativo PLOA vs. LOA 2025 (-30,00% exatos) nas 7 bacias federais.</p>
+            <a class="btn btn-primary" style="margin-top:10px;" href="data/auditoria_dru_2025_por_bacia.csv" download>⬇️ Baixar CSV (DRU 2025)</a>
+          </div>
+          <div class="callout success" style="margin-bottom:0;">
+            <h4>🌊 Execução por Bacia (2017–2026)</h4>
+            <p>Detalhamento anual por subtítulo regional (6024 a 6047) no SIOP.</p>
+            <a class="btn btn-primary" style="margin-top:10px;" href="data/execucao_bacias_2017_2026.csv" download>⬇️ Baixar CSV (Bacias)</a>
+          </div>
+          <div class="callout success" style="margin-bottom:0;">
+            <h4>🧩 Pacote Completo em JSON</h4>
+            <p>Metadados, fontes oficiais e todas as séries consolidadas.</p>
+            <a class="btn btn-primary" style="margin-top:10px;" href="data/dados_consolidados.json" download>⬇️ Baixar JSON Consolidado</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div>
+            <div class="card-title">🔗 Fontes Públicas Oficiais Utilizadas</div>
+            <div class="card-subtitle">Links diretos para os portais governamentais e legislação oficial no Portal da Legislação do Planalto.</div>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Instituição / Portal</th>
+                <th>Descrição dos Dados</th>
+                <th>Link Oficial</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>SIOP (MPO/SOF)</strong></td><td>Painel do Orçamento Federal &amp; SPARQL — Ação <code>00LX</code> e Fontes <code>1016</code>/<code>3016</code> (antigas <code>116</code>/<code>316</code>)</td><td><a href="https://www1.siop.planejamento.gov.br" target="_blank" rel="noopener">siop.planejamento.gov.br ↗</a></td></tr>
+              <tr><td><strong>ANA — Cobrança</strong></td><td>Cobrança pelo Uso de Recursos Hídricos em rios de domínio da União</td><td><a href="https://www.gov.br/ana/pt-br/assuntos/gestao-das-aguas/cobranca-pelo-uso-de-recursos-hidricos" target="_blank" rel="noopener">gov.br/ana (Cobrança) ↗</a></td></tr>
+              <tr><td><strong>ANA — Entidades Delegatárias</strong></td><td>Contratos de gestão e repasses às agências de bacia (Lei nº 10.881/2004)</td><td><a href="https://www.gov.br/ana/pt-br/assuntos/gestao-das-aguas/entidades-delegatarias" target="_blank" rel="noopener">gov.br/ana (Delegatárias) ↗</a></td></tr>
+              <tr><td><strong>Portal da Transparência (CGU)</strong></td><td>Execução de despesas por ação orçamentária, empenhos e repasses</td><td><a href="https://portaldatransparencia.gov.br/" target="_blank" rel="noopener">portaldatransparencia.gov.br ↗</a></td></tr>
+              <tr><td><strong>SIGA Brasil (Senado Federal)</strong></td><td>Painéis e séries históricas do Orçamento Geral da União</td><td><a href="https://www12.senado.leg.br/orcamento/sigabrasil" target="_blank" rel="noopener">senado.leg.br/sigabrasil ↗</a></td></tr>
+              <tr><td><strong>Tesouro Transparente</strong></td><td>Receitas públicas, fontes de recursos e superávit financeiro</td><td><a href="https://www.tesourotransparente.gov.br" target="_blank" rel="noopener">tesourotransparente.gov.br ↗</a></td></tr>
+              <tr><td><strong>Planalto — Legislação</strong></td><td>Leis nº 9.433/97, 9.984/00, 10.881/04, LC nº 200/23 e EC nº 135/24</td><td><a href="https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc135.htm" target="_blank" rel="noopener">planalto.gov.br (EC 135/2024) ↗</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p><strong>Observatório da Fonte 1016 &amp; Cobrança pelo Uso da Água / ANA (2017–2026)</strong> — Projeto de Transparência Pública com Dados Abertos.</p>
+      <p style="margin-top:6px;">Conformidade integral com a LGPD (Lei nº 13.709/2018) e LAI (Lei nº 12.527/2011). Nenhum dado pessoal ou informação de trâmite interno é exibido.</p>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
