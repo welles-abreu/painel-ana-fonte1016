@@ -6,52 +6,307 @@
     "ultima_atualizacao": "2026-12-08"
   },
   "fontes_oficiais": [
-    { "nome": "SIOP - Painel do Orçamento Federal & SPARQL", "url": "https://www1.siop.planejamento.gov.br" },
-    { "nome": "ANA - Cobrança pelo Uso de Recursos Hídricos", "url": "https://www.gov.br/ana/pt-br/assuntos/gestao-das-aguas/cobranca-pelo-uso-de-recursos-hidricos" },
-    { "nome": "ANA - Entidades Delegatárias e Contratos de Gestão", "url": "https://www.gov.br/ana/pt-br/assuntos/gestao-das-aguas/entidades-delegatarias" },
-    { "nome": "Portal da Transparência (CGU)", "url": "https://portaldatransparencia.gov.br/" },
-    { "nome": "Tesouro Transparente", "url": "https://www.tesourotransparente.gov.br" },
-    { "nome": "SIGA Brasil (Senado Federal)", "url": "https://www12.senado.leg.br/orcamento/sigabrasil" }
+    {
+      "nome": "SIOP - Painel do Orçamento Federal & SPARQL",
+      "url": "https://www1.siop.planejamento.gov.br"
+    },
+    {
+      "nome": "ANA - Cobrança pelo Uso de Recursos Hídricos",
+      "url": "https://www.gov.br/ana/pt-br/assuntos/gestao-das-aguas/cobranca-pelo-uso-de-recursos-hidricos"
+    },
+    {
+      "nome": "ANA - Entidades Delegatárias e Contratos de Gestão",
+      "url": "https://www.gov.br/ana/pt-br/assuntos/gestao-das-aguas/entidades-delegatarias"
+    },
+    {
+      "nome": "Portal da Transparência (CGU)",
+      "url": "https://portaldatransparencia.gov.br/"
+    },
+    {
+      "nome": "Tesouro Transparente",
+      "url": "https://www.tesourotransparente.gov.br"
+    },
+    {
+      "nome": "SIGA Brasil (Senado Federal)",
+      "url": "https://www12.senado.leg.br/orcamento/sigabrasil"
+    }
   ],
   "totais_10_anos": {
     "dotacao_atual_total_brl": 1104274766,
-    "empenhado_total_brl": 1058607719,
+    "empenhado_total_brl": 1061957350,
     "pago_total_brl": 999562140,
-    "taxa_execucao_empenho_pct": 95.86,
+    "taxa_execucao_empenho_pct": 96.17,
     "bacias_2017": 4,
     "bacias_2026": 8,
     "retencao_dru_2025_ploa_loa_brl": 46968369,
-    "retencao_dru_2025_pct": 30.00
+    "retencao_dru_2025_pct": 30.0
   },
   "serie_10_anos": [
-    { "ano": 2017, "fontes": "116 / 316", "bacias": 4, "ploa": 67800000, "loa": 67800000, "atual_princ": 67800000, "atual_sup": 0, "atual_total": 67800000, "emp_total": 67800000, "pago_total": 62631430 },
-    { "ano": 2018, "fontes": "116 / 316", "bacias": 6, "ploa": 88394647, "loa": 88394647, "atual_princ": 72737201, "atual_sup": 0, "atual_total": 72737201, "emp_total": 70758283, "pago_total": 68162243 },
-    { "ano": 2019, "fontes": "116 / 316", "bacias": 6, "ploa": 81533121, "loa": 81533121, "atual_princ": 81533121, "atual_sup": 0, "atual_total": 81533121, "emp_total": 80109175, "pago_total": 62491178 },
-    { "ano": 2020, "fontes": "116 / 316", "bacias": 6, "ploa": 91617028, "loa": 91617028, "atual_princ": 91617028, "atual_sup": 0, "atual_total": 91617028, "emp_total": 86959075, "pago_total": 71600106 },
-    { "ano": 2021, "fontes": "116 / 316", "bacias": 6, "ploa": 82489311, "loa": 82489311, "atual_princ": 140169868, "atual_sup": 0, "atual_total": 140169868, "emp_total": 140169867, "pago_total": 139757423 },
-    { "ano": 2022, "fontes": "116 / 316", "bacias": 6, "ploa": 169895362, "loa": 169895362, "atual_princ": 112808907, "atual_sup": 21849367, "atual_total": 134658274, "emp_total": 134650913, "pago_total": 134468559 },
-    { "ano": 2023, "fontes": "1016 / 3016", "bacias": 6, "ploa": 142560000, "loa": 142560000, "atual_princ": 145090392, "atual_sup": 11684098, "atual_total": 156774490, "emp_total": 143735031, "pago_total": 143735031 },
-    { "ano": 2024, "fontes": "1016 / 3016", "bacias": 6, "ploa": 151360841, "loa": 151360841, "atual_princ": 128685918, "atual_sup": 837404, "atual_total": 129523322, "emp_total": 115517255, "pago_total": 115108874 },
-    { "ano": 2025, "fontes": "1016 / 3016", "bacias": 7, "ploa": 156561231, "loa": 109592862, "atual_princ": 91307340, "atual_sup": 4009879, "atual_total": 95317219, "emp_total": 89715195, "pago_total": 88892877 },
-    { "ano": 2026, "fontes": "1016 / 3016", "bacias": 8, "ploa": 135380290, "loa": 135380290, "atual_princ": 134144243, "atual_sup": 0, "atual_total": 134144243, "emp_total": 129192925, "pago_total": 112714419 }
+    {
+      "ano": 2017,
+      "fontes": "116 / 316",
+      "bacias": 4,
+      "ploa": 67800000,
+      "loa": 67800000,
+      "atual_princ": 67800000,
+      "atual_sup": 0,
+      "atual_total": 67800000,
+      "emp_total": 67800000,
+      "pago_total": 62631430
+    },
+    {
+      "ano": 2018,
+      "fontes": "116 / 316",
+      "bacias": 6,
+      "ploa": 88394647,
+      "loa": 88394647,
+      "atual_princ": 72737201,
+      "atual_sup": 0,
+      "atual_total": 72737201,
+      "emp_total": 70758283,
+      "pago_total": 68162243
+    },
+    {
+      "ano": 2019,
+      "fontes": "116 / 316",
+      "bacias": 6,
+      "ploa": 81533121,
+      "loa": 81533121,
+      "atual_princ": 81533121,
+      "atual_sup": 0,
+      "atual_total": 81533121,
+      "emp_total": 80109175,
+      "pago_total": 62491178
+    },
+    {
+      "ano": 2020,
+      "fontes": "116 / 316",
+      "bacias": 6,
+      "ploa": 91617028,
+      "loa": 91617028,
+      "atual_princ": 91617028,
+      "atual_sup": 0,
+      "atual_total": 91617028,
+      "emp_total": 86959075,
+      "pago_total": 71600106
+    },
+    {
+      "ano": 2021,
+      "fontes": "116 / 316",
+      "bacias": 6,
+      "ploa": 82489311,
+      "loa": 82489311,
+      "atual_princ": 140169868,
+      "atual_sup": 0,
+      "atual_total": 140169868,
+      "emp_total": 140169867,
+      "pago_total": 139757423
+    },
+    {
+      "ano": 2022,
+      "fontes": "116 / 316",
+      "bacias": 6,
+      "ploa": 169895362,
+      "loa": 169895362,
+      "atual_princ": 112808907,
+      "atual_sup": 21849367,
+      "atual_total": 134658274,
+      "emp_total": 134650913,
+      "pago_total": 134468559
+    },
+    {
+      "ano": 2023,
+      "fontes": "1016 / 3016",
+      "bacias": 6,
+      "ploa": 142560000,
+      "loa": 142560000,
+      "atual_princ": 145090392,
+      "atual_sup": 11684098,
+      "atual_total": 156774490,
+      "emp_total": 143735031,
+      "pago_total": 143735031
+    },
+    {
+      "ano": 2024,
+      "fontes": "1016 / 3016",
+      "bacias": 6,
+      "ploa": 151360841,
+      "loa": 151360841,
+      "atual_princ": 128685918,
+      "atual_sup": 837404,
+      "atual_total": 129523322,
+      "emp_total": 115517255,
+      "pago_total": 115108874
+    },
+    {
+      "ano": 2025,
+      "fontes": "1016 / 3016",
+      "bacias": 7,
+      "ploa": 156561231,
+      "loa": 109592862,
+      "atual_princ": 91307340,
+      "atual_sup": 4009879,
+      "atual_total": 95317219,
+      "emp_total": 89715195,
+      "pago_total": 88892877
+    },
+    {
+      "ano": 2026,
+      "fontes": "1016 / 3016",
+      "bacias": 8,
+      "ploa": 135380290,
+      "loa": 135380290,
+      "atual_princ": 134144243,
+      "atual_sup": 0,
+      "atual_total": 134144243,
+      "emp_total": 132542556,
+      "pago_total": 112714419
+    }
   ],
   "auditoria_dru_2025": [
-    { "subtitulo": "6024", "bacia": "Rio Paraíba do Sul", "ploa": 3000000, "loa": 2100000, "dru": 900000, "pct_dru": 30.00, "atual": 1000000, "emp": 794617 },
-    { "subtitulo": "6025", "bacia": "Rio Doce", "ploa": 24669045, "loa": 17268332, "dru": 7400713, "pct_dru": 30.00, "atual": 2900000, "emp": 2900000 },
-    { "subtitulo": "6027", "bacia": "Rio São Francisco", "ploa": 51667567, "loa": 36167297, "dru": 15500270, "pct_dru": 30.00, "atual": 36205236, "emp": 35279969 },
-    { "subtitulo": "6028", "bacia": "Rio Verde Grande", "ploa": 643453, "loa": 450417, "dru": 193036, "pct_dru": 30.00, "atual": 143048, "emp": 13280 },
-    { "subtitulo": "6029", "bacia": "Rio Paranaíba", "ploa": 20061676, "loa": 14043173, "dru": 6018503, "pct_dru": 30.00, "atual": 13803671, "emp": 13525363 },
-    { "subtitulo": "6030", "bacia": "Rios Piracicaba, Capivari e Jundiaí (PCJ)", "ploa": 29270878, "loa": 20489615, "dru": 8781263, "pct_dru": 30.00, "atual": 19809613, "emp": 19775067 },
-    { "subtitulo": "6046", "bacia": "Rio Grande", "ploa": 27248612, "loa": 19074028, "dru": 8174584, "pct_dru": 30.00, "atual": 17445772, "emp": 14440201 }
+    {
+      "subtitulo": "6024",
+      "bacia": "Rio Paraíba do Sul",
+      "ploa": 3000000,
+      "loa": 2100000,
+      "dru": 900000,
+      "pct_dru": 30.0,
+      "atual": 1000000,
+      "emp": 794617
+    },
+    {
+      "subtitulo": "6025",
+      "bacia": "Rio Doce",
+      "ploa": 24669045,
+      "loa": 17268332,
+      "dru": 7400713,
+      "pct_dru": 30.0,
+      "atual": 2900000,
+      "emp": 2900000
+    },
+    {
+      "subtitulo": "6027",
+      "bacia": "Rio São Francisco",
+      "ploa": 51667567,
+      "loa": 36167297,
+      "dru": 15500270,
+      "pct_dru": 30.0,
+      "atual": 36205236,
+      "emp": 35279969
+    },
+    {
+      "subtitulo": "6028",
+      "bacia": "Rio Verde Grande",
+      "ploa": 643453,
+      "loa": 450417,
+      "dru": 193036,
+      "pct_dru": 30.0,
+      "atual": 143048,
+      "emp": 13280
+    },
+    {
+      "subtitulo": "6029",
+      "bacia": "Rio Paranaíba",
+      "ploa": 20061676,
+      "loa": 14043173,
+      "dru": 6018503,
+      "pct_dru": 30.0,
+      "atual": 13803671,
+      "emp": 13525363
+    },
+    {
+      "subtitulo": "6030",
+      "bacia": "Rios Piracicaba, Capivari e Jundiaí",
+      "ploa": 29270878,
+      "loa": 20489615,
+      "dru": 8781263,
+      "pct_dru": 30.0,
+      "atual": 19809613,
+      "emp": 19775067
+    },
+    {
+      "subtitulo": "6046",
+      "bacia": "Rio Grande",
+      "ploa": 27248612,
+      "loa": 19074028,
+      "dru": 8174584,
+      "pct_dru": 30.0,
+      "atual": 17445772,
+      "emp": 14440201
+    }
   ],
   "bacias_2026": [
-    { "subtitulo": "6027", "bacia": "Rio São Francisco", "loa": 36504001, "atual": 37878786, "emp": 37878786, "pago": 36232260, "pct_loa": 26.96 },
-    { "subtitulo": "6024", "bacia": "Rio Paraíba do Sul", "loa": 22552740, "atual": 22229013, "emp": 21979382, "pago": 19072887, "pct_loa": 16.66 },
-    { "subtitulo": "6030", "bacia": "Rios PCJ (Piracicaba, Capivari e Jundiaí)", "loa": 20560171, "atual": 20415628, "emp": 18815628, "pago": 17809010, "pct_loa": 15.19 },
-    { "subtitulo": "6025", "bacia": "Rio Doce", "loa": 18969129, "atual": 20504734, "emp": 20504734, "pago": 15908407, "pct_loa": 14.01 },
-    { "subtitulo": "6046", "bacia": "Rio Grande", "loa": 18592964, "atual": 17780925, "emp": 16280925, "pago": 14503919, "pct_loa": 13.73 },
-    { "subtitulo": "6029", "bacia": "Rio Paranaíba", "loa": 15623235, "atual": 13668470, "emp": 13668470, "pago": 9169386, "pct_loa": 11.54 },
-    { "subtitulo": "6047", "bacia": "Rio Piancó-Piranhas-Açu", "loa": 2112178, "atual": 1200818, "emp": 0, "pago": 0, "pct_loa": 1.56 },
-    { "subtitulo": "6028", "bacia": "Rio Verde Grande", "loa": 465872, "atual": 465869, "emp": 65000, "pago": 18550, "pct_loa": 0.34 }
+    {
+      "subtitulo": "6027",
+      "bacia": "Rio São Francisco",
+      "loa": 36504001,
+      "atual": 37878786,
+      "emp": 37878786,
+      "pago": 36232260,
+      "pct_loa": 26.96
+    },
+    {
+      "subtitulo": "6024",
+      "bacia": "Rio Paraíba do Sul",
+      "loa": 22552740,
+      "atual": 22229013,
+      "emp": 22229013,
+      "pago": 19072887,
+      "pct_loa": 16.66
+    },
+    {
+      "subtitulo": "6030",
+      "bacia": "Rios Piracicaba, Capivari e Jundiaí",
+      "loa": 20560171,
+      "atual": 20415628,
+      "emp": 20415628,
+      "pago": 17809010,
+      "pct_loa": 15.19
+    },
+    {
+      "subtitulo": "6025",
+      "bacia": "Rio Doce",
+      "loa": 18969129,
+      "atual": 20504734,
+      "emp": 20504734,
+      "pago": 15908407,
+      "pct_loa": 14.01
+    },
+    {
+      "subtitulo": "6046",
+      "bacia": "Rio Grande",
+      "loa": 18592964,
+      "atual": 17780925,
+      "emp": 17780925,
+      "pago": 14503919,
+      "pct_loa": 13.73
+    },
+    {
+      "subtitulo": "6029",
+      "bacia": "Rio Paranaíba",
+      "loa": 15623235,
+      "atual": 13668470,
+      "emp": 13668470,
+      "pago": 9169386,
+      "pct_loa": 11.54
+    },
+    {
+      "subtitulo": "6047",
+      "bacia": "Rio Piancó-Piranhas-Açu",
+      "loa": 2112178,
+      "atual": 1200818,
+      "emp": 0,
+      "pago": 0,
+      "pct_loa": 1.56
+    },
+    {
+      "subtitulo": "6028",
+      "bacia": "Rio Verde Grande",
+      "loa": 465872,
+      "atual": 465869,
+      "emp": 65000,
+      "pago": 18550,
+      "pct_loa": 0.34
+    }
   ]
 }
