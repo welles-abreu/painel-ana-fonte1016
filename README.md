@@ -1,5 +1,7 @@
 # Observatório da Fonte 1016 — Cobrança pelo Uso de Recursos Hídricos / ANA (2017–2026)
 
+🌐 **Painel publicado:** [https://welles-abreu.github.io/painel-ana-fonte1016/](https://welles-abreu.github.io/painel-ana-fonte1016/)
+
 Painel interativo, auditoria técnica de 10 anos, infográfico multiagêntico, relatório executivo pronto para impressão em PDF, guia visual interativo e dados abertos sobre a **Fonte Orçamentária 1016** (antiga Fonte 116 até 2022) e o repasse dos recursos da **Cobrança pelo Uso de Recursos Hídricos** em bacias de domínio da União às **Entidades Delegatárias**, sob gestão da **Agência Nacional de Águas e Saneamento Básico (ANA)**.
 
 ## O que você encontra neste projeto
@@ -16,3 +18,13 @@ Painel interativo, auditoria técnica de 10 anos, infográfico multiagêntico, r
 ## Conformidade LGPD e Transparência Pública
 
 Este projeto utiliza **exclusivamente dados públicos oficiais** e observa integralmente a Lei Geral de Proteção de Dados (Lei nº 13.709/2018) e a Lei de Acesso à Informação (Lei nº 12.527/2011). Nenhum dado pessoal ou informação de trâmite administrativo interno é armazenado ou exibido.
+
+## Stack Tecnológica
+
+- **Frontend:** HTML5 semântico, CSS3 responsivo, JavaScript (ES6+) e [Chart.js 4.4.3](https://www.chartjs.org/).
+- **Automação e Dados:** Python 3.12 (`scripts/atualizar_siop.py`) consultando o endpoint oficial **SIOP SPARQL**, orquestrado via GitHub Actions (`.github/workflows/atualizar-dados.yml`).
+- **Publicação:** GitHub Pages (estático, com `.nojekyll`).
+
+## Licença
+
+Distribuído sob a licença **MIT** — veja o arquivo [LICENSE](LICENSE) para detalhes. Copyright (c) 2026 Welles Matias de Abreu.

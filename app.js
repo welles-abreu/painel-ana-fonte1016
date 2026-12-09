@@ -1,11 +1,17 @@
 // Navegação por Abas
 function switchTab(tabId) {
   document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
-  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => {
+    b.classList.remove('active');
+    b.setAttribute('aria-selected', 'false');
+  });
   const panel = document.getElementById('tab-' + tabId);
   if (panel) panel.classList.add('active');
   const btn = document.querySelector(`.tab-btn[data-tab="${tabId}"]`);
-  if (btn) btn.classList.add('active');
+  if (btn) {
+    btn.classList.add('active');
+    btn.setAttribute('aria-selected', 'true');
+  }
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
@@ -275,6 +281,13 @@ function renderDashboard(d) {
   });
 }
 
+function showDataStatus(message) {
+  const banner = document.getElementById('dataStatusBanner');
+  if (!banner) return;
+  banner.innerHTML = `<p><strong>Aviso de carregamento:</strong> ${message}</p>`;
+  banner.style.display = 'block';
+}
+
 document.addEventListener('DOMContentLoaded', async () => {
   setSimMode('pos');
   selectGuideChapter(0);
@@ -282,9 +295,15 @@ document.addEventListener('DOMContentLoaded', async () => {
   let data = fallbackData;
   try {
     const resp = await fetch(`data/dados_consolidados.json?v=${Date.now()}`, { cache: 'no-store' });
-    if (resp.ok) data = await resp.json();
-  } catch (_) {
-    // Fallback offline (file://)
+    if (!resp.ok) {
+      throw new Error(`HTTP ${resp.status}`);
+    }
+    data = await resp.json();
+  } catch (err) {
+    showDataStatus(`Não foi possível atualizar <code>data/dados_consolidados.json</code> (${err?.message || 'modo offline'}). Exibindo série consolidada de contingência.`);
+  }
+  if (typeof Chart === 'undefined') {
+    showDataStatus('A biblioteca de gráficos (Chart.js) não pôde ser carregada. As tabelas e indicadores continuam disponíveis.');
   }
   renderDashboard(data);
 });

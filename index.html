@@ -5,13 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Observatório da Fonte 1016 — Cobrança &amp; ANA (2017–2026) | Transparência Hídrica</title>
   <meta name="description" content="Painel interativo, auditoria de 10 anos, infográfico multiagêntico, relatório executivo em PDF e dados abertos sobre a Fonte 1016 e a Cobrança pelo Uso de Recursos Hídricos gerida pela ANA." />
+  <link rel="canonical" href="https://welles-abreu.github.io/painel-ana-fonte1016/" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="pt_BR" />
+  <meta property="og:title" content="Observatório da Fonte 1016 — Cobrança &amp; ANA (2017–2026)" />
+  <meta property="og:description" content="Painel interativo, auditoria de 10 anos, infográfico multiagêntico, relatório executivo em PDF e dados abertos sobre a Fonte 1016 e a Cobrança pelo Uso de Recursos Hídricos gerida pela ANA." />
+  <meta property="og:url" content="https://welles-abreu.github.io/painel-ana-fonte1016/" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css?v=2" />
-  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js" integrity="sha384-JUh163oCRItcbPme8pYnROHQMC6fNKTBWtRG3I3I0erJkzNgL7uxKlNwcrcFKeqF" crossorigin="anonymous"></script>
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Ir para o conteúdo principal</a>
   <header class="topbar">
     <div class="container">
       <div>
@@ -19,18 +27,19 @@
         <h1>Observatório da Fonte 1016 &amp; Cobrança pelo Uso da Água</h1>
         <p>Análise técnica de 10 anos sobre a Fonte Orçamentária 1016 (antiga Fonte 116 até 2022) e os repasses da cobrança pelo uso de recursos hídricos às Entidades Delegatárias, sob gestão da ANA.</p>
       </div>
-      <nav class="topbar-nav" aria-label="Navegação principal do painel">
-        <button class="tab-btn active" data-tab="painel" onclick="switchTab('painel')">📊 Painel 10 Anos</button>
-        <button class="tab-btn" data-tab="auditoria" onclick="switchTab('auditoria')">🔍 Auditoria &amp; Análise Técnica</button>
-        <button class="tab-btn" data-tab="infografico" onclick="switchTab('infografico')">🤖 Infográfico Multiagêntico</button>
-        <button class="tab-btn" data-tab="relatorio" onclick="switchTab('relatorio')">📑 Relatório Executivo (PDF)</button>
-        <button class="tab-btn" data-tab="guia" onclick="switchTab('guia')">🎥 Guia Visual Interativo</button>
-        <button class="tab-btn" data-tab="dados" onclick="switchTab('dados')">📂 Dados Abertos &amp; Fontes</button>
+      <nav class="topbar-nav" role="tablist" aria-label="Navegação principal do painel">
+        <button class="tab-btn active" role="tab" aria-selected="true" data-tab="painel" onclick="switchTab('painel')">📊 Painel 10 Anos</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="auditoria" onclick="switchTab('auditoria')">🔍 Auditoria &amp; Análise Técnica</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="infografico" onclick="switchTab('infografico')">🤖 Infográfico Multiagêntico</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="relatorio" onclick="switchTab('relatorio')">📑 Relatório Executivo (PDF)</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="guia" onclick="switchTab('guia')">🎥 Guia Visual Interativo</button>
+        <button class="tab-btn" role="tab" aria-selected="false" data-tab="dados" onclick="switchTab('dados')">📂 Dados Abertos &amp; Fontes</button>
       </nav>
     </div>
   </header>
 
-  <main class="container">
+  <main id="main-content" class="container">
+    <div id="dataStatusBanner" class="callout warning" style="display:none; margin-top:16px;" role="status" aria-live="polite"></div>
     <!-- ==================== ABA 1: PAINEL 10 ANOS ==================== -->
     <section id="tab-painel" class="tab-panel active">
       <div class="callout">
@@ -155,7 +164,8 @@
                 <th class="num">% Emp./Atual</th>
               </tr>
             </thead>
-            <tbody id="tbodySerie10"><td class="num">4</td><td class="num">67.800.000,00</td><td class="num">67.800.000,00</td><td class="num">67.800.000,00</td><td class="num">67.800.000,00</td><td class="num">62.631.430,00</td><td class="num"><span class="badge badge-green">100,00%</span></td></tr>
+            <tbody id="tbodySerie10">
+              <tr><td><strong>2017</strong></td><td><code>116 / 316</code></td><td class="num">4</td><td class="num">67.800.000,00</td><td class="num">67.800.000,00</td><td class="num">67.800.000,00</td><td class="num">67.800.000,00</td><td class="num">62.631.430,00</td><td class="num"><span class="badge badge-green">100,00%</span></td></tr>
               <tr><td><strong>2018</strong></td><td><code>116 / 316</code></td><td class="num">6</td><td class="num">88.394.647,00</td><td class="num">88.394.647,00</td><td class="num">72.737.201,00</td><td class="num">70.758.283,00</td><td class="num">68.162.243,00</td><td class="num">97,28%</td></tr>
               <tr><td><strong>2019</strong></td><td><code>116 / 316</code></td><td class="num">6</td><td class="num">81.533.121,00</td><td class="num">81.533.121,00</td><td class="num">81.533.121,00</td><td class="num">80.109.175,00</td><td class="num">62.491.178,00</td><td class="num">98,25%</td></tr>
               <tr><td><strong>2020</strong></td><td><code>116 / 316</code></td><td class="num">6</td><td class="num">91.617.028,00</td><td class="num">91.617.028,00</td><td class="num">91.617.028,00</td><td class="num">86.959.075,00</td><td class="num">71.600.106,00</td><td class="num">94,92%</td></tr>
@@ -226,7 +236,8 @@
                 <th class="num">% na LOA</th>
               </tr>
             </thead>
-            <tbody id="tbodyBacias2026"><td class="num">36.504.001,00</td><td class="num">37.878.786,00</td><td class="num">37.878.786,00</td><td class="num">36.232.260,00</td><td class="num">26,96%</td></tr>
+            <tbody id="tbodyBacias2026">
+              <tr><td><code>6027</code></td><td>Rio São Francisco</td><td class="num">36.504.001,00</td><td class="num">37.878.786,00</td><td class="num">37.878.786,00</td><td class="num">36.232.260,00</td><td class="num">26,96%</td></tr>
               <tr><td><code>6024</code></td><td>Rio Paraíba do Sul</td><td class="num">22.552.740,00</td><td class="num">22.229.013,00</td><td class="num">21.979.382,00</td><td class="num">19.072.887,00</td><td class="num">16,66%</td></tr>
               <tr><td><code>6030</code></td><td>Rios PCJ (Piracicaba, Capivari e Jundiaí)</td><td class="num">20.560.171,00</td><td class="num">20.415.628,00</td><td class="num">18.815.628,00</td><td class="num">17.809.010,00</td><td class="num">15,19%</td></tr>
               <tr><td><code>6025</code></td><td>Rio Doce</td><td class="num">18.969.129,00</td><td class="num">20.504.734,00</td><td class="num">20.504.734,00</td><td class="num">15.908.407,00</td><td class="num">14,01%</td></tr>
@@ -472,13 +483,13 @@
               </tr>
             </thead>
             <tbody>
-              <tr><td><strong>SIOP (MPO/SOF)</strong></td><td>Painel do Orçamento Federal &amp; SPARQL — Ação <code>00LX</code> e Fontes <code>1016</code>/<code>3016</code> (antigas <code>116</code>/<code>316</code>)</td><td><a href="https://www1.siop.planejamento.gov.br" target="_blank" rel="noopener">siop.planejamento.gov.br ↗</a></td></tr>
-              <tr><td><strong>ANA — Cobrança</strong></td><td>Cobrança pelo Uso de Recursos Hídricos em rios de domínio da União</td><td><a href="https://www.gov.br/ana/pt-br/assuntos/gestao-das-aguas/cobranca-pelo-uso-de-recursos-hidricos" target="_blank" rel="noopener">gov.br/ana (Cobrança) ↗</a></td></tr>
-              <tr><td><strong>ANA — Entidades Delegatárias</strong></td><td>Contratos de gestão e repasses às agências de bacia (Lei nº 10.881/2004)</td><td><a href="https://www.gov.br/ana/pt-br/assuntos/gestao-das-aguas/entidades-delegatarias" target="_blank" rel="noopener">gov.br/ana (Delegatárias) ↗</a></td></tr>
-              <tr><td><strong>Portal da Transparência (CGU)</strong></td><td>Execução de despesas por ação orçamentária, empenhos e repasses</td><td><a href="https://portaldatransparencia.gov.br/" target="_blank" rel="noopener">portaldatransparencia.gov.br ↗</a></td></tr>
-              <tr><td><strong>SIGA Brasil (Senado Federal)</strong></td><td>Painéis e séries históricas do Orçamento Geral da União</td><td><a href="https://www12.senado.leg.br/orcamento/sigabrasil" target="_blank" rel="noopener">senado.leg.br/sigabrasil ↗</a></td></tr>
-              <tr><td><strong>Tesouro Transparente</strong></td><td>Receitas públicas, fontes de recursos e superávit financeiro</td><td><a href="https://www.tesourotransparente.gov.br" target="_blank" rel="noopener">tesourotransparente.gov.br ↗</a></td></tr>
-              <tr><td><strong>Planalto — Legislação</strong></td><td>Leis nº 9.433/97, 9.984/00, 10.881/04, LC nº 200/23 e EC nº 135/24</td><td><a href="https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc135.htm" target="_blank" rel="noopener">planalto.gov.br (EC 135/2024) ↗</a></td></tr>
+              <tr><td><strong>SIOP (MPO/SOF)</strong></td><td>Painel do Orçamento Federal &amp; SPARQL — Ação <code>00LX</code> e Fontes <code>1016</code>/<code>3016</code> (antigas <code>116</code>/<code>316</code>)</td><td><a href="https://www1.siop.planejamento.gov.br" target="_blank" rel="noopener noreferrer">siop.planejamento.gov.br ↗</a></td></tr>
+              <tr><td><strong>ANA — Cobrança</strong></td><td>Cobrança pelo Uso de Recursos Hídricos em rios de domínio da União</td><td><a href="https://www.gov.br/ana/pt-br/assuntos/gestao-das-aguas/cobranca-pelo-uso-de-recursos-hidricos" target="_blank" rel="noopener noreferrer">gov.br/ana (Cobrança) ↗</a></td></tr>
+              <tr><td><strong>ANA — Entidades Delegatárias</strong></td><td>Contratos de gestão e repasses às agências de bacia (Lei nº 10.881/2004)</td><td><a href="https://www.gov.br/ana/pt-br/assuntos/gestao-das-aguas/entidades-delegatarias" target="_blank" rel="noopener noreferrer">gov.br/ana (Delegatárias) ↗</a></td></tr>
+              <tr><td><strong>Portal da Transparência (CGU)</strong></td><td>Execução de despesas por ação orçamentária, empenhos e repasses</td><td><a href="https://portaldatransparencia.gov.br/" target="_blank" rel="noopener noreferrer">portaldatransparencia.gov.br ↗</a></td></tr>
+              <tr><td><strong>SIGA Brasil (Senado Federal)</strong></td><td>Painéis e séries históricas do Orçamento Geral da União</td><td><a href="https://www12.senado.leg.br/orcamento/sigabrasil" target="_blank" rel="noopener noreferrer">senado.leg.br/sigabrasil ↗</a></td></tr>
+              <tr><td><strong>Tesouro Transparente</strong></td><td>Receitas públicas, fontes de recursos e superávit financeiro</td><td><a href="https://www.tesourotransparente.gov.br" target="_blank" rel="noopener noreferrer">tesourotransparente.gov.br ↗</a></td></tr>
+              <tr><td><strong>Planalto — Legislação</strong></td><td>Leis nº 9.433/97, 9.984/00, 10.881/04, LC nº 200/23 e EC nº 135/24</td><td><a href="https://www.planalto.gov.br/ccivil_03/constituicao/emendas/emc/emc135.htm" target="_blank" rel="noopener noreferrer">planalto.gov.br (EC 135/2024) ↗</a></td></tr>
             </tbody>
           </table>
         </div>
