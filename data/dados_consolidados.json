@@ -3,7 +3,7 @@
     "titulo": "Observatório da Fonte 1016 — Cobrança pelo Uso de Recursos Hídricos / ANA (2017-2026)",
     "descricao": "Dados públicos consolidados e auditados diretamente do endpoint SIOP SPARQL (Ação 00LX — Fontes 116/316 até 2022 e 1016/3016 a partir de 2023), referentes às transferências da cobrança pelo uso da água às Entidades Delegatárias geridas pela ANA.",
     "conformidade": "100% dados públicos (SIOP, ANA, MPO, Tesouro Nacional, Planalto). Sem dados pessoais (LGPD) e sem informações de processos internos.",
-    "ultima_atualizacao": "2026-12-08"
+    "ultima_atualizacao": "2026-12-11"
   },
   "fontes_oficiais": [
     {
@@ -33,9 +33,9 @@
   ],
   "totais_10_anos": {
     "dotacao_atual_total_brl": 1104274766,
-    "empenhado_total_brl": 1061957350,
+    "empenhado_total_brl": 1058607719,
     "pago_total_brl": 999562140,
-    "taxa_execucao_empenho_pct": 96.17,
+    "taxa_execucao_empenho_pct": 95.86,
     "bacias_2017": 4,
     "bacias_2026": 8,
     "retencao_dru_2025_ploa_loa_brl": 46968369,
@@ -159,7 +159,7 @@
       "atual_princ": 134144243,
       "atual_sup": 0,
       "atual_total": 134144243,
-      "emp_total": 132542556,
+      "emp_total": 129192925,
       "pago_total": 112714419
     }
   ],
@@ -250,7 +250,7 @@
       "bacia": "Rio Paraíba do Sul",
       "loa": 22552740,
       "atual": 22229013,
-      "emp": 22229013,
+      "emp": 21979382,
       "pago": 19072887,
       "pct_loa": 16.66
     },
@@ -259,7 +259,7 @@
       "bacia": "Rios Piracicaba, Capivari e Jundiaí",
       "loa": 20560171,
       "atual": 20415628,
-      "emp": 20415628,
+      "emp": 18815628,
       "pago": 17809010,
       "pct_loa": 15.19
     },
@@ -277,7 +277,7 @@
       "bacia": "Rio Grande",
       "loa": 18592964,
       "atual": 17780925,
-      "emp": 17780925,
+      "emp": 16280925,
       "pago": 14503919,
       "pct_loa": 13.73
     },
