@@ -3,7 +3,7 @@
     "titulo": "Observatório da Fonte 1016 — Cobrança pelo Uso de Recursos Hídricos / ANA (2017-2026)",
     "descricao": "Dados públicos consolidados e auditados diretamente do endpoint SIOP SPARQL (Ação 00LX — Fontes 116/316 até 2022 e 1016/3016 a partir de 2023), referentes às transferências da cobrança pelo uso da água às Entidades Delegatárias geridas pela ANA.",
     "conformidade": "100% dados públicos (SIOP, ANA, MPO, Tesouro Nacional, Planalto). Sem dados pessoais (LGPD) e sem informações de processos internos.",
-    "ultima_atualizacao": "2026-12-11"
+    "ultima_atualizacao": "2026-12-17"
   },
   "fontes_oficiais": [
     {
@@ -240,7 +240,7 @@
       "subtitulo": "6027",
       "bacia": "Rio São Francisco",
       "loa": 36504001,
-      "atual": 37878786,
+      "atual": 39529286,
       "emp": 37878786,
       "pago": 36232260,
       "pct_loa": 26.96
@@ -249,7 +249,7 @@
       "subtitulo": "6024",
       "bacia": "Rio Paraíba do Sul",
       "loa": 22552740,
-      "atual": 22229013,
+      "atual": 21979382,
       "emp": 21979382,
       "pago": 19072887,
       "pct_loa": 16.66
@@ -258,7 +258,7 @@
       "subtitulo": "6030",
       "bacia": "Rios Piracicaba, Capivari e Jundiaí",
       "loa": 20560171,
-      "atual": 20415628,
+      "atual": 18815628,
       "emp": 18815628,
       "pago": 17809010,
       "pct_loa": 15.19
@@ -276,7 +276,7 @@
       "subtitulo": "6046",
       "bacia": "Rio Grande",
       "loa": 18592964,
-      "atual": 17780925,
+      "atual": 16280925,
       "emp": 16280925,
       "pago": 14503919,
       "pct_loa": 13.73
@@ -285,7 +285,7 @@
       "subtitulo": "6029",
       "bacia": "Rio Paranaíba",
       "loa": 15623235,
-      "atual": 13668470,
+      "atual": 15768470,
       "emp": 13668470,
       "pago": 9169386,
       "pct_loa": 11.54
@@ -303,7 +303,7 @@
       "subtitulo": "6028",
       "bacia": "Rio Verde Grande",
       "loa": 465872,
-      "atual": 465869,
+      "atual": 65000,
       "emp": 65000,
       "pago": 18550,
       "pct_loa": 0.34
