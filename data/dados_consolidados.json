@@ -3,7 +3,7 @@
     "titulo": "Observatório da Fonte 1016 — Cobrança pelo Uso de Recursos Hídricos / ANA (2017-2026)",
     "descricao": "Dados públicos consolidados e auditados diretamente do endpoint SIOP SPARQL (Ação 00LX — Fontes 116/316 até 2022 e 1016/3016 a partir de 2023), referentes às transferências da cobrança pelo uso da água às Entidades Delegatárias geridas pela ANA.",
     "conformidade": "100% dados públicos (SIOP, ANA, MPO, Tesouro Nacional, Planalto). Sem dados pessoais (LGPD) e sem informações de processos internos.",
-    "ultima_atualizacao": "2026-12-17"
+    "ultima_atualizacao": "2026-12-18"
   },
   "fontes_oficiais": [
     {
@@ -33,9 +33,9 @@
   ],
   "totais_10_anos": {
     "dotacao_atual_total_brl": 1104274766,
-    "empenhado_total_brl": 1058607719,
+    "empenhado_total_brl": 1062358219,
     "pago_total_brl": 999562140,
-    "taxa_execucao_empenho_pct": 95.86,
+    "taxa_execucao_empenho_pct": 96.2,
     "bacias_2017": 4,
     "bacias_2026": 8,
     "retencao_dru_2025_ploa_loa_brl": 46968369,
@@ -159,7 +159,7 @@
       "atual_princ": 134144243,
       "atual_sup": 0,
       "atual_total": 134144243,
-      "emp_total": 129192925,
+      "emp_total": 132943425,
       "pago_total": 112714419
     }
   ],
@@ -241,7 +241,7 @@
       "bacia": "Rio São Francisco",
       "loa": 36504001,
       "atual": 39529286,
-      "emp": 37878786,
+      "emp": 39529286,
       "pago": 36232260,
       "pct_loa": 26.96
     },
@@ -286,7 +286,7 @@
       "bacia": "Rio Paranaíba",
       "loa": 15623235,
       "atual": 15768470,
-      "emp": 13668470,
+      "emp": 15768470,
       "pago": 9169386,
       "pct_loa": 11.54
     },
