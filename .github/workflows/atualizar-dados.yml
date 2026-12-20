@@ -2,8 +2,9 @@ name: Atualização Diária SIOP (Fonte 1016)
 
 on:
   schedule:
-    # Executa todos os dias às 06:00 BRT (09:00 UTC)
+    # Executa todos os dias às 06:00 BRT (09:00 UTC) e 12:00 BRT (15:00 UTC)
     - cron: '0 9 * * *'
+    - cron: '0 15 * * *'
   workflow_dispatch:
 
 permissions:
@@ -16,16 +17,19 @@ concurrency:
 jobs:
   atualizar-dados:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Checkout do repositório
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Configurar Python 3
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v7
         with:
           python-version: '3.12'
 
       - name: Consultar SIOP SPARQL e atualizar datasets
+        env:
+          SIOP_ALLOW_STALE: ${{ github.event_name == 'schedule' && '1' || '0' }}
         run: python3 scripts/atualizar_siop.py
 
       - name: Verificar alterações e publicar atualização
