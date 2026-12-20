@@ -7,33 +7,112 @@ Usa apenas biblioteca padrão do Python 3 (sem dependências externas).
 
 import csv
 import datetime
+import http.client
 import json
 import os
+import socket
+import sys
+import time
+import urllib.error
 import urllib.parse
 import urllib.request
 
 ENDPOINT = "https://www1.siop.planejamento.gov.br/sparql/"
 ROOT_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA_DIR = os.path.join(ROOT_DIR, "data")
+BRT = datetime.timezone(datetime.timedelta(hours=-3))
+MAX_RETRIES = 4
+REQUEST_TIMEOUT = 30
+BACKOFF_SECONDS = (5, 15, 30)
+EXPECTED_YEARS = tuple(range(2017, 2027))
 
 
-def run_sparql(query: str) -> list[dict]:
-    payload = urllib.parse.urlencode({"query": query}).encode("utf-8")
-    req = urllib.request.Request(
-        ENDPOINT,
-        data=payload,
-        headers={
-            "Accept": "application/sparql-results+json",
-            "User-Agent": "ObservatorioFonte1016/1.0",
-        },
-        method="POST",
+def run_sparql(query: str, label: str = "") -> list[dict]:
+    headers = {
+        "Accept": "application/sparql-results+json",
+        "User-Agent": "ObservatorioFonte1016/1.0",
+    }
+    post_payload = urllib.parse.urlencode({"query": query}).encode("utf-8")
+    get_url = ENDPOINT + "?query=" + urllib.parse.quote(query) + "&format=json"
+    context = f" ({label})" if label else ""
+
+    last_exc: Exception | None = None
+    for attempt in range(1, MAX_RETRIES + 1):
+        method = "POST" if attempt % 2 == 1 else "GET"
+        if method == "POST":
+            req = urllib.request.Request(
+                ENDPOINT,
+                data=post_payload,
+                headers=headers,
+                method="POST",
+            )
+        else:
+            req = urllib.request.Request(
+                get_url,
+                headers=headers,
+                method="GET",
+            )
+
+        try:
+            with urllib.request.urlopen(req, timeout=REQUEST_TIMEOUT) as resp:
+                data = json.loads(resp.read().decode("utf-8"))
+            rows = []
+            for b in data.get("results", {}).get("bindings", []):
+                rows.append({k: v.get("value", "") for k, v in b.items()})
+            return rows
+        except urllib.error.HTTPError as exc:
+            if exc.code != 429 and exc.code < 500:
+                raise
+            last_exc = exc
+        except (
+            urllib.error.URLError,
+            TimeoutError,
+            socket.timeout,
+            http.client.HTTPException,
+            OSError,
+            json.JSONDecodeError,
+        ) as exc:
+            last_exc = exc
+
+        print(
+            f"[SIOP]{context} tentativa {attempt}/{MAX_RETRIES} ({method}) falhou: {last_exc}",
+            file=sys.stderr,
+            flush=True,
+        )
+        if attempt < MAX_RETRIES:
+            wait_s = BACKOFF_SECONDS[attempt - 1]
+            time.sleep(wait_s)
+
+    raise RuntimeError(
+        f"Falha ao consultar SIOP SPARQL{context} após {MAX_RETRIES} tentativas: {last_exc}"
+    ) from last_exc
+
+
+def existing_datasets_valid() -> bool:
+    json_path = os.path.join(DATA_DIR, "dados_consolidados.json")
+    csv_files = (
+        "serie_10anos_fonte1016_2017_2026.csv",
+        "auditoria_dru_2025_por_bacia.csv",
+        "execucao_bacias_2017_2026.csv",
     )
-    with urllib.request.urlopen(req, timeout=60) as resp:
-        data = json.loads(resp.read().decode("utf-8"))
-    rows = []
-    for b in data.get("results", {}).get("bindings", []):
-        rows.append({k: v.get("value", "") for k, v in b.items()})
-    return rows
+    if not os.path.exists(json_path):
+        return False
+    try:
+        with open(json_path, "r", encoding="utf-8") as f:
+            payload = json.load(f)
+    except (OSError, json.JSONDecodeError):
+        return False
+
+    for key in ("serie_10_anos", "auditoria_dru_2025", "bacias_2026"):
+        if not payload.get(key):
+            return False
+
+    for name in csv_files:
+        path = os.path.join(DATA_DIR, name)
+        if not os.path.exists(path) or os.path.getsize(path) <= 0:
+            return False
+
+    return True
 
 
 def to_float(val) -> float:
@@ -76,22 +155,45 @@ WHERE {{
 GROUP BY ?ano ?fonteCod ?acaoCod ?subCod ?subLabel
 ORDER BY ?fonteCod ?acaoCod ?subCod
 """
-    return run_sparql(query)
+    return run_sparql(query, label=f"ano {ano}")
 
 
 def main():
     os.makedirs(DATA_DIR, exist_ok=True)
     all_rows = []
-    for ano in range(2017, 2027):
-        rows = fetch_year(ano)
-        all_rows.extend(rows)
+    try:
+        for idx, ano in enumerate(EXPECTED_YEARS):
+            rows = fetch_year(ano)
+            all_rows.extend(rows)
+            if idx < len(EXPECTED_YEARS) - 1:
+                time.sleep(0.3)
 
-    if not all_rows:
-        raise RuntimeError("Nenhum dado retornado pelo SIOP SPARQL.")
+        if not all_rows:
+            raise RuntimeError("Nenhum dado retornado pelo SIOP SPARQL.")
+
+        returned_years = {int(r["ano"]) for r in all_rows}
+        missing_years = sorted(set(EXPECTED_YEARS) - returned_years)
+        if missing_years:
+            raise RuntimeError(
+                f"Dados incompletos retornados pelo SIOP SPARQL. Anos ausentes: {missing_years}"
+            )
+    except Exception as exc:
+        allow_stale = os.environ.get("SIOP_ALLOW_STALE", "").strip().lower() in (
+            "1",
+            "true",
+            "yes",
+        )
+        if allow_stale and existing_datasets_valid():
+            print(
+                f"::warning::SIOP SPARQL temporariamente indisponível ({exc}). "
+                "Mantendo datasets consolidados existentes sem alterações."
+            )
+            return
+        raise
 
     # 1. Série 10 anos
     serie_10 = []
-    for ano in range(2017, 2027):
+    for ano in EXPECTED_YEARS:
         yr = [r for r in all_rows if int(r["ano"]) == ano]
         princ = [r for r in yr if r["fonteCod"] in ("116", "1016")]
         sup = [r for r in yr if r["fonteCod"] in ("316", "3016", "2016")]
@@ -190,7 +292,7 @@ def main():
 
     # Check if data changed vs existing JSON
     json_path = os.path.join(DATA_DIR, "dados_consolidados.json")
-    today_str = datetime.date.today().isoformat()
+    today_str = datetime.datetime.now(BRT).date().isoformat()
     existing_data = {}
     if os.path.exists(json_path):
         with open(json_path, "r", encoding="utf-8") as f:
