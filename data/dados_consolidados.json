@@ -3,7 +3,7 @@
     "titulo": "Observatório da Fonte 1016 — Cobrança pelo Uso de Recursos Hídricos / ANA (2017-2026)",
     "descricao": "Dados públicos consolidados e auditados diretamente do endpoint SIOP SPARQL (Ação 00LX — Fontes 116/316 até 2022 e 1016/3016 a partir de 2023), referentes às transferências da cobrança pelo uso da água às Entidades Delegatárias geridas pela ANA.",
     "conformidade": "100% dados públicos (SIOP, ANA, MPO, Tesouro Nacional, Planalto). Sem dados pessoais (LGPD) e sem informações de processos internos.",
-    "ultima_atualizacao": "2026-12-18"
+    "ultima_atualizacao": "2026-12-22"
   },
   "fontes_oficiais": [
     {
@@ -34,7 +34,7 @@
   "totais_10_anos": {
     "dotacao_atual_total_brl": 1104274766,
     "empenhado_total_brl": 1062358219,
-    "pago_total_brl": 999562140,
+    "pago_total_brl": 999566327,
     "taxa_execucao_empenho_pct": 96.2,
     "bacias_2017": 4,
     "bacias_2026": 8,
@@ -160,7 +160,7 @@
       "atual_sup": 0,
       "atual_total": 134144243,
       "emp_total": 132943425,
-      "pago_total": 112714419
+      "pago_total": 112718606
     }
   ],
   "auditoria_dru_2025": [
@@ -305,7 +305,7 @@
       "loa": 465872,
       "atual": 65000,
       "emp": 65000,
-      "pago": 18550,
+      "pago": 22737,
       "pct_loa": 0.34
     }
   ]
