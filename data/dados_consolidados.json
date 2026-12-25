@@ -3,7 +3,7 @@
     "titulo": "Observatório da Fonte 1016 — Cobrança pelo Uso de Recursos Hídricos / ANA (2017-2026)",
     "descricao": "Dados públicos consolidados e auditados diretamente do endpoint SIOP SPARQL (Ação 00LX — Fontes 116/316 até 2022 e 1016/3016 a partir de 2023), referentes às transferências da cobrança pelo uso da água às Entidades Delegatárias geridas pela ANA.",
     "conformidade": "100% dados públicos (SIOP, ANA, MPO, Tesouro Nacional, Planalto). Sem dados pessoais (LGPD) e sem informações de processos internos.",
-    "ultima_atualizacao": "2026-12-22"
+    "ultima_atualizacao": "2026-12-25"
   },
   "fontes_oficiais": [
     {
@@ -34,7 +34,7 @@
   "totais_10_anos": {
     "dotacao_atual_total_brl": 1104274766,
     "empenhado_total_brl": 1062358219,
-    "pago_total_brl": 999566327,
+    "pago_total_brl": 1008930918,
     "taxa_execucao_empenho_pct": 96.2,
     "bacias_2017": 4,
     "bacias_2026": 8,
@@ -160,7 +160,7 @@
       "atual_sup": 0,
       "atual_total": 134144243,
       "emp_total": 132943425,
-      "pago_total": 112718606
+      "pago_total": 122083197
     }
   ],
   "auditoria_dru_2025": [
@@ -242,7 +242,7 @@
       "loa": 36504001,
       "atual": 39529286,
       "emp": 39529286,
-      "pago": 36232260,
+      "pago": 39529286,
       "pct_loa": 26.96
     },
     {
@@ -251,7 +251,7 @@
       "loa": 22552740,
       "atual": 21979382,
       "emp": 21979382,
-      "pago": 19072887,
+      "pago": 20646194,
       "pct_loa": 16.66
     },
     {
@@ -260,7 +260,7 @@
       "loa": 20560171,
       "atual": 18815628,
       "emp": 18815628,
-      "pago": 17809010,
+      "pago": 18815628,
       "pct_loa": 15.19
     },
     {
@@ -269,7 +269,7 @@
       "loa": 18969129,
       "atual": 20504734,
       "emp": 20504734,
-      "pago": 15908407,
+      "pago": 18029346,
       "pct_loa": 14.01
     },
     {
@@ -278,7 +278,7 @@
       "loa": 18592964,
       "atual": 16280925,
       "emp": 16280925,
-      "pago": 14503919,
+      "pago": 15870620,
       "pct_loa": 13.73
     },
     {
